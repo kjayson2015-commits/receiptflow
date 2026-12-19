@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReceiptFlow</title>
+  <meta name="description" content="Organize receipts, understand spending and keep your business moving.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/"><span class="brand-icon">▤</span> ReceiptFlow<span class="dot">.</span></a>
+      <div class="business">
+        <span class="business-logo" id="bizInitial">O</span>
+        <span><strong id="bizName">Oak &amp; Olive Studio</strong><small>Business workspace</small></span>
+      </div>
+      <p class="nav-label">Workspace</p>
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <a href="#/billing" class="upgrade">
+          <strong>Free plan</strong>
+          <small>See plans and billing →</small>
+        </a>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumbs"><span>Workspace</span><span class="sep">›</span><strong id="crumb">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="pill-muted">Sample workspace</span>
+          <a href="#/settings" class="avatar" title="Settings">JM</a>
+        </div>
+      </header>
+      <main class="content" id="view"></main>
+      <footer class="footer"><span>Less paperwork. Better financial visibility.</span><span class="ok">● Sample data · saved in this browser only</span></footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
