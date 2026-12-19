@@ -152,12 +152,21 @@ alter table public.imports enable row level security;
 alter table public.rejected_matches enable row level security;
 alter table public.ai_reads enable row level security;
 
+-- API access: signed-in users only (row level security below decides which rows).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.members, public.categories, public.transactions,
+  public.documents, public.imports, public.rejected_matches to authenticated;
+grant select on public.workspaces, public.ai_reads to authenticated;
+grant execute on function public.is_member(uuid), public.is_admin(uuid), public.ensure_workspace(text, text) to authenticated;
+revoke execute on function public.ensure_workspace(text, text) from anon, public;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 -- Workspaces: members read; admins edit name/currency (plan fields are changed only by the Paddle webhook).
 drop policy if exists ws_select on public.workspaces;
 create policy ws_select on public.workspaces for select using (public.is_member(id));
 drop policy if exists ws_update on public.workspaces;
 create policy ws_update on public.workspaces for update using (public.is_admin(id)) with check (public.is_admin(id));
-revoke update on public.workspaces from authenticated;
 grant update (name, owner_name, currency, fiscal_start) on public.workspaces to authenticated;
 
 -- Members: members read; admins invite/remove (never the owner row).

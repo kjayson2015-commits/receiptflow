@@ -1,7 +1,14 @@
 // Receives Paddle Billing webhooks and keeps each workspace's plan in sync.
 // Deploy with JWT verification OFF (Paddle does not send a Supabase token).
 // Secrets needed: PADDLE_WEBHOOK_SECRET, PADDLE_PRICE_PRO, PADDLE_PRICE_BUSINESS
-import { adminClient, json } from '../_shared/common.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+}
+function adminClient() {
+  return createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+}
 
 async function validSignature(raw: string, header: string | null, secret: string) {
   if (!header || !secret) return false;
